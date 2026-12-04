@@ -19,10 +19,18 @@ export default function ContactPage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9cc3ff]">Reach us directly</p>
             <dl className="mt-6 space-y-5 text-sm">
               <div>
-                <dt className="text-white/55">Email</dt>
+                <dt className="text-white/55">Project enquiries</dt>
                 <dd className="mt-1 font-medium">
-                  <a href={`mailto:${c.email}`} className="hover:text-[#9cc3ff]">
+                  <a href={`mailto:${c.email}`} className="break-all hover:text-[#9cc3ff]">
                     {c.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-white/55">General information</dt>
+                <dd className="mt-1 font-medium">
+                  <a href={`mailto:${c.infoEmail}`} className="break-all hover:text-[#9cc3ff]">
+                    {c.infoEmail}
                   </a>
                 </dd>
               </div>

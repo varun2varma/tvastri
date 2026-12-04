@@ -8,9 +8,9 @@ type Layout = "featured" | "wide" | "standard" | "poster";
 
 const mediaBox: Record<Layout, string> = {
   featured: "aspect-[16/10] lg:aspect-auto lg:min-h-[440px] lg:w-[58%]",
-  wide: "aspect-[16/10] md:aspect-auto md:min-h-[320px] md:w-[50%]",
-  standard: "aspect-[16/10]",
-  poster: "aspect-[4/3] md:aspect-[5/4]",
+  wide: "aspect-square sm:aspect-[16/10] md:aspect-auto md:min-h-[340px] md:w-[50%]",
+  standard: "aspect-square sm:aspect-[16/10]",
+  poster: "aspect-square sm:aspect-[4/3] md:aspect-[5/4]",
 };
 
 /** Whole card is one link. Each project keeps its own surface so the grid never looks templated. */

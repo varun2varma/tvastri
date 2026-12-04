@@ -53,9 +53,12 @@ export const company = {
   contact: {
     name: "Sri Varun Varma",
     designation: "Director",
-    email: "srivarun@tvastriinnovations.com",
-    phone: "+91 94905 49304",
-    phoneHref: "tel:+919490549304",
+    /** Project enquiries: contact page, contact form, footer. */
+    email: "contact@tvastriinnovations.com",
+    /** General information: careers, legal, newsletter. */
+    infoEmail: "info@tvastriinnovations.com",
+    phone: "+91 707 54 808 54",
+    phoneHref: "tel:+917075480854",
     location: "Hyderabad, Telangana, India",
     website: "https://tvastriinnovations.com",
   },
@@ -653,6 +656,7 @@ export const footer = {
   /** CONFIRM — add official profile URLs here; the footer hides this row while it is empty. */
   social: [] as { label: string; href: string; icon: string }[],
   contactEmail: company.contact.email,
+  newsletterEmail: company.contact.infoEmail,
 };
 
 /** Flat list used by the search dialog. */

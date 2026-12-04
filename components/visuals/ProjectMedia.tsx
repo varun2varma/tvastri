@@ -73,7 +73,7 @@ export function ProjectMedia({ variant, size = "card", priority = false }: { var
 
   if (variant === "film") {
     return (
-      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-black px-6 text-center">
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-black px-6 pt-10 text-center">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgb(120_100_70/0.35),transparent_60%)]" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-[11%] bg-[#050505]" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-[11%] bg-[#050505]" />

@@ -9,7 +9,7 @@ const pages: Record<string, { title: string; eyebrow: string; intro: string; bod
     eyebrow: "Careers",
     title: "Build what's next with us",
     intro: "We don't have open roles listed right now, but we always want to hear from engineers, designers and creative technologists who care about craft.",
-    body: [`Send a short note about yourself and the work you're proud of to ${company.contact.email}.`],
+    body: [`Send a short note about yourself and the work you're proud of to ${company.contact.infoEmail}.`],
   },
   insights: {
     eyebrow: "Insights",
@@ -22,14 +22,14 @@ const pages: Record<string, { title: string; eyebrow: string; intro: string; bod
     intro: "Our full privacy policy is being finalised.",
     body: [
       "This website does not use advertising trackers. The contact and newsletter forms open your own email app; we receive only what you choose to send us.",
-      `For any privacy question, write to ${company.contact.email}.`,
+      `For any privacy question, write to ${company.contact.infoEmail}.`,
     ],
   },
   terms: {
     eyebrow: "Legal",
     title: "Terms",
     intro: "Our full website terms are being finalised.",
-    body: [`Questions about these terms can be sent to ${company.contact.email}.`],
+    body: [`Questions about these terms can be sent to ${company.contact.infoEmail}.`],
   },
 };
 

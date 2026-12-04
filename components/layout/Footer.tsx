@@ -16,6 +16,9 @@ export function Footer() {
             <a href={`mailto:${company.contact.email}`} className="block hover:text-brand">
               {company.contact.email}
             </a>
+            <a href={`mailto:${company.contact.infoEmail}`} className="block hover:text-brand">
+              {company.contact.infoEmail}
+            </a>
             <a href={company.contact.phoneHref} className="block hover:text-brand">
               {company.contact.phone}
             </a>
@@ -61,7 +64,7 @@ export function Footer() {
         <div>
           <h3 className="text-xs font-semibold text-navy">{footer.newsletter.title}</h3>
           <p className="mt-2 text-xs text-navy/60">{footer.newsletter.copy}</p>
-          <NewsletterForm email={footer.contactEmail} />
+          <NewsletterForm email={footer.newsletterEmail} />
         </div>
       </div>
       <div className="border-t border-navy/10">
