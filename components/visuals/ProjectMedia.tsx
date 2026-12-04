@@ -22,13 +22,13 @@ export function ProjectMedia({ variant, size = "card", priority = false }: { var
       <div className="relative h-full w-full overflow-hidden bg-[radial-gradient(ellipse_at_60%_20%,#16365c_0%,#06121f_62%)]">
         <div aria-hidden className="absolute left-1/2 top-0 h-[70%] w-[45%] -translate-x-1/2 bg-[linear-gradient(180deg,rgb(160_200_255/0.18),transparent)] [clip-path:polygon(40%_0,60%_0,100%_100%,0_100%)]" />
         <Image
-          src="https://garagest.tvastriinnovations.com/img/car-hero.webp"
-          alt="GarageST's sample vehicle, a silver coupe rendered for the product site"
-          width={1500}
-          height={1200}
+          src="https://garagest.tvastriinnovations.com/img/car-hero-photo.webp"
+          alt="GarageST's sample vehicle, a silver sedan (illustrative image)"
+          width={1466}
+          height={760}
           priority={priority}
           sizes={hero ? "100vw" : "(min-width:1024px) 55vw, 100vw"}
-          className={`absolute ${hero ? "left-[2%] top-[8%] w-[58%]" : "left-[-6%] top-[14%] w-[78%]"} h-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]`}
+          className={`absolute ${hero ? "left-[3%] top-[22%] w-[60%]" : "left-[-4%] top-[26%] w-[80%]"} h-auto drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)]`}
         />
         <Image
           src="/projects/garagest/screen-estimate.png"

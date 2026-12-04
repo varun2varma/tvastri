@@ -265,10 +265,10 @@ export const projects: Project[] = [
       { src: "/projects/garagest/screen-invoice.png", title: "Invoice & payment", caption: "Invoices generated from the approved estimate, with GST." },
     ],
     journey: [
-      { src: "https://garagest.tvastriinnovations.com/img/journey/stage-01.webp", step: "Stage 1", title: "Booking at home", caption: "A customer books a service, optionally with pickup." },
-      { src: "https://garagest.tvastriinnovations.com/img/journey/stage-03.webp", step: "Stage 3", title: "Reception & job card", caption: "The vehicle arrives and its job card is opened." },
-      { src: "https://garagest.tvastriinnovations.com/img/journey/stage-06.webp", step: "Stage 6", title: "Repair", caption: "Technicians accept, start and complete assigned tasks." },
-      { src: "https://garagest.tvastriinnovations.com/img/journey/stage-09.webp", step: "Stage 9", title: "Delivery", caption: "A driver returns the car with a verified handover." },
+      { src: "https://garagest.tvastriinnovations.com/img/journey-photo/stage-01.webp", step: "Stage 1", title: "Booking at home", caption: "A customer books a service, optionally with pickup." },
+      { src: "https://garagest.tvastriinnovations.com/img/journey-photo/stage-03.webp", step: "Stage 3", title: "Reception & job card", caption: "The vehicle arrives and its job card is opened." },
+      { src: "https://garagest.tvastriinnovations.com/img/journey-photo/stage-06.webp", step: "Stage 6", title: "Repair", caption: "Technicians accept, start and complete assigned tasks." },
+      { src: "https://garagest.tvastriinnovations.com/img/journey-photo/stage-09.webp", step: "Stage 9", title: "Delivery", caption: "A driver returns the car with a verified handover." },
     ],
   },
   {

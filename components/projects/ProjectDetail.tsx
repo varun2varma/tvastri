@@ -114,6 +114,7 @@ export function ProjectDetail({ project: p }: { project: Project }) {
             <Reveal className="max-w-2xl">
               <p className="eyebrow">The connected journey</p>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight text-navy sm:text-3xl">One car, one job card, from booking to delivery.</h2>
+              <p className="mt-3 text-sm text-navy/55">Illustrative scenes with a sample vehicle, not actual customer footage.</p>
             </Reveal>
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {p.journey.map((j) => (
