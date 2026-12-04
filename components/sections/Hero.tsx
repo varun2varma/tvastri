@@ -1,7 +1,6 @@
 import { hero } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { Reveal, Stagger, RevealItem } from "@/components/ui/Reveal";
-import { CountUp } from "@/components/ui/CountUp";
 import { HeroVisual } from "./HeroVisual";
 
 export function Hero() {
@@ -41,14 +40,11 @@ export function Hero() {
             </div>
           </RevealItem>
           <RevealItem>
-            {/* PLACEHOLDER figures — edit in data/site.ts (hero.stats) */}
-            <dl className="mt-12 flex items-start gap-8 sm:gap-12">
-              {hero.stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse">
-                  <dt className="mt-1 text-xs text-navy/60">{s.label}</dt>
-                  <dd className="text-2xl font-semibold tracking-tight text-navy sm:text-[1.75rem]">
-                    <CountUp value={s.value} suffix={s.suffix} />
-                  </dd>
+            <dl className="mt-12 grid max-w-[30rem] grid-cols-3 gap-6 border-t border-navy/10 pt-6">
+              {hero.highlights.map((s) => (
+                <div key={s.value} className="flex flex-col-reverse">
+                  <dt className="mt-1 text-[11px] leading-snug text-navy/60">{s.label}</dt>
+                  <dd className="text-base font-semibold tracking-tight text-navy sm:text-lg">{s.value}</dd>
                 </div>
               ))}
             </dl>

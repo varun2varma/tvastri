@@ -1,22 +1,43 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { industries } from "@/data/site";
+import { company } from "@/data/site";
 import { PageShell } from "@/components/layout/PageShell";
 
-/** PLACEHOLDER content for top-level nav/footer routes. Edit the copy here or split into dedicated routes. */
-const pages: Record<string, { title: string; eyebrow: string; intro: string }> = {
-  industries: { eyebrow: "Industries", title: "Technology for the sectors we serve", intro: "Placeholder list — edit in data/site.ts." },
-  products: { eyebrow: "Products", title: "Products built with precision", intro: "Product information is coming soon." },
-  about: { eyebrow: "About", title: "Engineering clarity", intro: "TVASTRI designs and engineers digital solutions that turn complex challenges into practical systems." },
-  careers: { eyebrow: "Careers", title: "Build what's next with us", intro: "Open roles will be listed here." },
-  insights: { eyebrow: "Insights", title: "Ideas from the engineering floor", intro: "Articles and insights are coming soon." },
-  privacy: { eyebrow: "Legal", title: "Privacy Policy", intro: "Placeholder — add the approved privacy policy text." },
-  terms: { eyebrow: "Legal", title: "Terms", intro: "Placeholder — add the approved terms text." },
+/** Simple text pages. Products, About and Industries have dedicated routes. */
+const pages: Record<string, { title: string; eyebrow: string; intro: string; body?: string[] }> = {
+  careers: {
+    eyebrow: "Careers",
+    title: "Build what's next with us",
+    intro: "We don't have open roles listed right now, but we always want to hear from engineers, designers and creative technologists who care about craft.",
+    body: [`Send a short note about yourself and the work you're proud of to ${company.contact.email}.`],
+  },
+  insights: {
+    eyebrow: "Insights",
+    title: "Ideas from the engineering floor",
+    intro: "Engineering notes, product updates and lessons from building GarageST and our studio pipeline. The first articles are being written.",
+  },
+  privacy: {
+    eyebrow: "Legal",
+    title: "Privacy Policy",
+    intro: "Our full privacy policy is being finalised.",
+    body: [
+      "This website does not use advertising trackers. The contact and newsletter forms open your own email app; we receive only what you choose to send us.",
+      `For any privacy question, write to ${company.contact.email}.`,
+    ],
+  },
+  terms: {
+    eyebrow: "Legal",
+    title: "Terms",
+    intro: "Our full website terms are being finalised.",
+    body: [`Questions about these terms can be sent to ${company.contact.email}.`],
+  },
 };
 
 export function generateStaticParams() {
   return Object.keys(pages).map((page) => ({ page }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps<"/[page]">): Promise<Metadata> {
   const { page } = await params;
@@ -29,16 +50,15 @@ export default async function GenericPage({ params }: PageProps<"/[page]">) {
   if (!p) notFound();
   return (
     <PageShell eyebrow={p.eyebrow} title={p.title} intro={p.intro}>
-      {page === "industries" && (
+      {p.body && (
         <section className="bg-white pb-20">
-          <ul className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {industries.map((i) => (
-              <li key={i.label} id={i.href.split("#")[1]} className="scroll-mt-28 rounded-2xl border border-navy/10 p-6 shadow-card">
-                <h2 className="text-base font-semibold text-navy">{i.label}</h2>
-                <p className="mt-2 text-sm text-navy/60">Placeholder — describe how TVASTRI works in this industry.</p>
-              </li>
+          <div className="container-x max-w-2xl space-y-4">
+            {p.body.map((b) => (
+              <p key={b} className="text-[15px] leading-relaxed text-navy/70">
+                {b}
+              </p>
             ))}
-          </ul>
+          </div>
         </section>
       )}
     </PageShell>

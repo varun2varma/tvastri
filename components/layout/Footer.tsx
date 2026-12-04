@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand, footer } from "@/data/site";
+import { brand, company, footer } from "@/data/site";
 import { Logo } from "@/components/ui/Logo";
 import { socialIcons } from "@/components/ui/icons";
 import { NewsletterForm } from "./NewsletterForm";
@@ -12,6 +12,16 @@ export function Footer() {
         <div className="md:col-span-2 lg:col-span-1">
           <Logo variant="wordmark" width={148} href="/" />
           <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.12em] text-navy/60">{brand.legalName}</p>
+          <address className="mt-6 space-y-1 text-xs not-italic text-navy/60">
+            <a href={`mailto:${company.contact.email}`} className="block hover:text-brand">
+              {company.contact.email}
+            </a>
+            <a href={company.contact.phoneHref} className="block hover:text-brand">
+              {company.contact.phone}
+            </a>
+            <p>{company.contact.location}</p>
+          </address>
+          {footer.social.length > 0 && (
           <ul className="mt-6 flex items-center gap-4">
             {footer.social.map((s) => {
               const Icon = socialIcons[s.icon as keyof typeof socialIcons];
@@ -30,6 +40,7 @@ export function Footer() {
               );
             })}
           </ul>
+          )}
         </div>
 
         {footer.columns.map((col) => (
@@ -58,7 +69,14 @@ export function Footer() {
           <p>
             © {year} {brand.legalNameDisplay}. All rights reserved.
           </p>
-          <p>{brand.footerTagline}</p>
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
+            {footer.legal.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-brand">
+                {l.label}
+              </Link>
+            ))}
+            <span>{brand.footerTagline}</span>
+          </p>
         </div>
       </div>
     </footer>

@@ -88,6 +88,18 @@ export function SolutionArt({ name, className = "" }: { name: SolutionIcon; clas
           <path d="M22 38 48 28l26 10-26 10Z" fill="none" stroke="#0068fd" strokeWidth="1.2" />
         </g>
       )}
+      {name === "experience" && (
+        <g>
+          <ellipse cx="48" cy="72" rx="26" ry="3.5" fill="#031c32" opacity="0.08" />
+          <circle cx="48" cy="40" r="24" fill={`url(#${light})`} />
+          <ellipse cx="48" cy="40" rx="24" ry="8" fill="none" stroke="#0068fd" strokeWidth="1.4" />
+          <ellipse cx="48" cy="40" rx="9" ry="24" fill="none" stroke="#5b9dff" strokeWidth="1.2" />
+          <path d="M24 40a24 24 0 0 0 48 0" fill={`url(#${navy})`} opacity="0.9" />
+          <ellipse cx="48" cy="40" rx="24" ry="8" fill="none" stroke="#9cc3ff" strokeWidth="1.2" />
+          <circle cx="48" cy="40" r="24" fill="none" stroke="#0068fd" strokeWidth="1.4" />
+          <circle cx="64" cy="26" r="3" fill={`url(#${blue})`} />
+        </g>
+      )}
     </svg>
   );
 }

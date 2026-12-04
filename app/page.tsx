@@ -1,29 +1,29 @@
 import { Hero } from "@/components/sections/Hero";
-import { TrustBar } from "@/components/sections/TrustBar";
 import { Approach } from "@/components/sections/Approach";
 import { Solutions } from "@/components/sections/Solutions";
 import { Process } from "@/components/sections/Process";
 import { SelectedWork } from "@/components/sections/SelectedWork";
+import { IndustriesSection } from "@/components/sections/IndustriesSection";
 import { Scale } from "@/components/sections/Scale";
 import { TechStack } from "@/components/sections/TechStack";
 import { Principles } from "@/components/sections/Principles";
+import { FounderSection } from "@/components/sections/FounderSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { CharacterLayer } from "@/components/character/CharacterLayer";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustBar />
       <Approach />
+      <SelectedWork />
       <Solutions />
       <Process />
-      <SelectedWork />
+      <IndustriesSection />
       <Scale />
       <TechStack />
       <Principles />
+      <FounderSection />
       <FinalCTA />
-      <CharacterLayer />
     </>
   );
 }

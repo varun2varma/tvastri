@@ -1,10 +1,10 @@
 import {
-  siGooglecloud, siVercel, siSupabase, siMeta, siRazorpay,
-  siNextdotjs, siReact, siNodedotjs, siPython, siDocker, siKubernetes, siPostgresql,
+  siOpenjdk, siSpringboot, siFlutter, siReact, siNextdotjs, siPostgresql,
+  siDocker, siKubernetes, siFirebase, siBlender,
 } from "simple-icons";
 
-/** Tree-shaken subset of simple-icons used by the ecosystem + stack strips. */
+/** Tree-shaken subset of simple-icons used by the technology strip. */
 export const brandIcons: Record<string, { path: string; title: string }> = {
-  siGooglecloud, siVercel, siSupabase, siMeta, siRazorpay,
-  siNextdotjs, siReact, siNodedotjs, siPython, siDocker, siKubernetes, siPostgresql,
+  siOpenjdk, siSpringboot, siFlutter, siReact, siNextdotjs, siPostgresql,
+  siDocker, siKubernetes, siFirebase, siBlender,
 };

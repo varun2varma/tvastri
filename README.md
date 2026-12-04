@@ -31,10 +31,3 @@ npm run build && npm start
 
 - The 3D scene pauses off-screen / in background tabs, lowers detail on mobile, and renders a single still frame for `prefers-reduced-motion`. Without WebGL a static fallback is shown.
 - ESLint relaxes `react-hooks/immutability` for `components/three/**` only (R3F mutates three.js objects imperatively in `useFrame`).
-
-## Flying 3D character
-
-`components/character/` contains the scroll-driven flying TVASTRI character: spline flight path (`FlightPath.ts`),
-flight physics (`CharacterFlightController.ts`), bone-chain hair springs (`HairPhysics.ts`), jacket/backpack motion
-(`ClothMotion.ts`), hologram + trail (`HologramEffects.tsx`). The character is a 2.5D sprite built from your supplied turnaround art (`public/character/*.webp`, `SpriteCharacter.tsx`): views cross-fade with attitude, and the hair region is warped by the bone-chain spring simulation. A real rigged GLB placed at `public/models/tvastri-character.glb` (see `public/models/README.md`). Reduced-motion users get a static
-anchored pose; mobile reduces physics and particles.

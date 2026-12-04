@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { caseStudies } from "@/data/site";
+import { projects, workSection } from "@/data/site";
 import { PageShell } from "@/components/layout/PageShell";
-import { CaseCard } from "@/components/sections/CaseCard";
+import { ProjectCard } from "@/components/projects/ProjectCard";
 
-export const metadata: Metadata = { title: "Case Studies" };
+export const metadata: Metadata = {
+  title: "Work",
+  description: "Products, productions and digital experiences engineered by TVASTRI, each labelled with its real status.",
+};
 
-export default function CaseStudiesPage() {
+export default function WorkPage() {
   return (
-    <PageShell eyebrow="Case Studies" title="Real problems. Real solutions." intro="Selected engagements. Placeholder content — replace with approved case studies.">
+    <PageShell
+      eyebrow="Work"
+      title="Real problems. Real work."
+      intro={workSection.workIntro}
+    >
       <section className="bg-white pb-20">
-        <div className="container-x grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {caseStudies.map((c) => (
-            <CaseCard key={c.slug} item={c} />
+        <div className="container-x grid gap-5 md:grid-cols-2">
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
       </section>

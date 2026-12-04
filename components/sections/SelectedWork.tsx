@@ -1,21 +1,28 @@
 import Link from "next/link";
-import { caseStudies, workSection } from "@/data/site";
+import { projects, workSection } from "@/data/site";
 import { Reveal, Stagger, RevealItem } from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/ui/icons";
-import { CaseCard } from "./CaseCard";
+import { ProjectCard } from "@/components/projects/ProjectCard";
 
-/** PLACEHOLDER case studies — replace in data/site.ts (caseStudies). */
+/** Homepage: products & ventures. The first live product is featured. */
 export function SelectedWork() {
+  const [featured, ...rest] = [...projects].sort((a, b) => Number(b.status === "Live") - Number(a.status === "Live"));
   return (
-    <section id="work" aria-labelledby="work-heading" className="bg-white py-16 sm:py-20">
+    <section id="work" aria-labelledby="work-heading" className="bg-white py-16 sm:py-24">
       <div className="container-x">
         <Reveal className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <p className="eyebrow">{workSection.eyebrow}</p>
             <h2 id="work-heading" className="mt-3 text-[clamp(1.6rem,3.2vw,2.15rem)] font-semibold leading-[1.15] tracking-tight">
-              Real Problems.
-              <span className="block">Real Solutions.</span>
+              {workSection.headline.map((l) => (
+                <span key={l} className="block">
+                  {l}
+                </span>
+              ))}
             </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-navy/65">
+              {workSection.intro}
+            </p>
           </div>
           <Link href={workSection.cta.href} className="group inline-flex items-center gap-2 text-[13px] font-semibold text-brand">
             {workSection.cta.label}
@@ -23,15 +30,14 @@ export function SelectedWork() {
           </Link>
         </Reveal>
 
-        <Stagger
-          gap={0.1}
-          className="hide-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0"
-          role="list"
-          aria-label="Case studies"
-        >
-          {caseStudies.map((c) => (
-            <RevealItem key={c.slug} className="w-[82vw] max-w-[440px] shrink-0 snap-start sm:w-[58vw] lg:w-auto lg:max-w-none" role="listitem">
-              <CaseCard item={c} />
+        <Reveal className="mt-10">
+          <ProjectCard project={featured} featured />
+        </Reveal>
+
+        <Stagger gap={0.1} className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3" role="list" aria-label="More products and projects">
+          {rest.map((p) => (
+            <RevealItem key={p.slug} role="listitem">
+              <ProjectCard project={p} />
             </RevealItem>
           ))}
         </Stagger>
