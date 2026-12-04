@@ -5,6 +5,7 @@ import { ProjectMedia } from "@/components/visuals/ProjectMedia";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/ui/icons";
 import { StatusPill } from "./StatusPill";
+import { StoreBadges } from "./StoreBadges";
 import { ProjectCard } from "./ProjectCard";
 
 /** Full page body for a product or piece of work. All content comes from data/site.ts → projects. */
@@ -25,7 +26,7 @@ export function ProjectDetail({ project: p }: { project: Project }) {
           <Reveal className="mt-8 aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[16/7]">
             <ProjectMedia variant={p.visual} size="hero" priority />
           </Reveal>
-          {(p.facts || p.links) && (
+          {(p.facts || p.links || p.stores) && (
             <div className="mt-6 flex flex-col gap-6 rounded-2xl border border-navy/10 p-6 shadow-card lg:flex-row lg:items-center lg:justify-between">
               {p.facts && (
                 <dl className="grid flex-1 gap-6 sm:grid-cols-3">
@@ -37,9 +38,10 @@ export function ProjectDetail({ project: p }: { project: Project }) {
                   ))}
                 </dl>
               )}
-              {p.links && (
-                <div className="flex flex-wrap gap-3">
-                  {p.links.map((l) => (
+              {(p.links || p.stores) && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <StoreBadges stores={p.stores} name={p.name} />
+                  {p.links?.map((l) => (
                     <a
                       key={l.label}
                       href={l.href}
@@ -91,6 +93,7 @@ export function ProjectDetail({ project: p }: { project: Project }) {
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7fb2ff]">Inside the app</p>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">A workspace for every role.</h2>
               <p className="mt-3 text-sm leading-relaxed text-white/65">Real GarageST screens, shown with sample data.</p>
+              <StoreBadges stores={p.stores} name={p.name} className="mt-6" />
             </Reveal>
             <ul className="hide-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-5 lg:overflow-visible lg:px-0">
               {p.screens.map((sc) => (

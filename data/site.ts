@@ -179,6 +179,8 @@ export type Project = {
   links?: { label: string; href: string }[];
   industries: string[];
   visual: ProjectVisual;
+  /** Verified store listings; rendered as badges on the detail page (not on homepage cards). */
+  stores?: { appStore?: string; googlePlay?: string };
   /** Real product screens (public/), shown on the detail page. */
   screens?: { src: string; title: string; caption: string }[];
   /** Real journey renders, shown on the detail page. */
@@ -192,7 +194,7 @@ export const projects: Project[] = [
     kind: "product",
     name: "GarageST",
     category: "Automotive Technology · SaaS",
-    status: "Product Preview",
+    status: "Live",
     relation: "TVASTRI Product",
     tagline: "One garage. Many roles. One connected journey.",
     summary:
@@ -244,6 +246,10 @@ export const projects: Project[] = [
       { label: "Role workspaces", value: "9" },
       { label: "Records per visit", value: "1 job card" },
     ],
+    stores: {
+      appStore: "https://apps.apple.com/app/garagest/id6831512873",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.garagest.app",
+    },
     links: [
       { label: "Explore GarageST", href: "https://garagest.tvastriinnovations.com" },
       { label: "See how it works", href: "https://garagest.tvastriinnovations.com/#workflow" },
@@ -264,7 +270,6 @@ export const projects: Project[] = [
       { src: "https://garagest.tvastriinnovations.com/img/journey/stage-06.webp", step: "Stage 6", title: "Repair", caption: "Technicians accept, start and complete assigned tasks." },
       { src: "https://garagest.tvastriinnovations.com/img/journey/stage-09.webp", step: "Stage 9", title: "Delivery", caption: "A driver returns the car with a verified handover." },
     ],
-    note: "App store links will be added once the app is published and the listings are verified.",
   },
   {
     slug: "ai-film-production-studio",
@@ -497,7 +502,7 @@ export const hero = {
   secondaryCta: { label: "Talk to Our Team", href: "/contact" },
   /** Real, current facts only — no invented numbers. */
   highlights: [
-    { value: "GarageST", label: "Garage management, in product preview" },
+    { value: "GarageST", label: "Live on the App Store & Google Play" },
     { value: "AI Studio", label: "Film production, in development" },
     { value: "Hyderabad", label: "Telangana, India" },
   ],
