@@ -12,6 +12,7 @@ export const mediaTheme: Record<ProjectVisual, { surface: string; text: string; 
   studio: { surface: "bg-[#0b0b0d]", text: "text-white", muted: "text-white/60", accent: "text-[#e8c47a]" },
   film: { surface: "bg-black", text: "text-white", muted: "text-white/60", accent: "text-[#d9d2c3]" },
   realty: { surface: "bg-[#1F3D31]", text: "text-[#F7F2E8]", muted: "text-[#F7F2E8]/70", accent: "text-[#C9A96E]" },
+  mockingbird: { surface: "bg-[#05070d]", text: "text-white", muted: "text-white/60", accent: "text-[#D8B878]" },
 };
 
 export function ProjectMedia({ variant, size = "card", priority = false }: { variant: ProjectVisual; size?: "card" | "hero"; priority?: boolean }) {
@@ -85,6 +86,25 @@ export function ProjectMedia({ variant, size = "card", priority = false }: { var
         </p>
         <p className="relative mt-5 max-w-xs font-serif text-sm italic text-white/60">Some places hold secrets that refuse to stay buried.</p>
         <p className="relative mt-6 text-[10px] uppercase tracking-[0.3em] text-white/35">44 shots · 120 s · 24 fps</p>
+      </div>
+    );
+  }
+
+  if (variant === "mockingbird") {
+    // Mockingbird Entertainments' own palette: near-black, gold, condensed display type
+    return (
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#05070d] px-6 pt-10 text-center">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_40%,rgb(216_184_120/0.22),transparent_55%)]" />
+        <div aria-hidden className="absolute -left-10 top-1/2 h-[140%] w-24 -translate-y-1/2 rotate-12 bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.06),transparent)]" />
+        <p className="relative text-[10px] font-medium uppercase tracking-[0.4em] text-white/60">Film production house</p>
+        <p
+          className={`relative mt-3 uppercase leading-[0.9] text-[#D8B878] ${hero ? "text-[2.6rem] sm:text-7xl lg:text-8xl" : "text-[2.6rem] sm:text-6xl"}`}
+          style={{ fontFamily: "Anton, Impact, 'Arial Narrow', sans-serif", letterSpacing: "0.02em" }}
+        >
+          Mockingbird
+        </p>
+        <p className="relative mt-2 text-[11px] uppercase tracking-[0.5em] text-white/75">Entertainments</p>
+        <p className="relative mt-6 text-[10px] uppercase tracking-[0.3em] text-white/40">Work · Services · Team · Journal</p>
       </div>
     );
   }

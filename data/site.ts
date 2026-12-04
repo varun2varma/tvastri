@@ -158,7 +158,7 @@ export const solutions: Solution[] = [
 export type ProjectStatus = "Live" | "Product Preview" | "In development";
 /** How a project relates to TVASTRI. Always shown on the card. */
 export type ProjectRelation = "TVASTRI Product" | "Internal Initiative" | "Studio Production" | "Client Project";
-export type ProjectVisual = "garage" | "studio" | "film" | "realty";
+export type ProjectVisual = "garage" | "studio" | "film" | "realty" | "mockingbird";
 
 export type Project = {
   slug: string;
@@ -420,6 +420,57 @@ export const projects: Project[] = [
     ],
     industries: ["real-estate"],
     visual: "realty",
+  },
+  {
+    slug: "mockingbird-entertainments",
+    kind: "work",
+    name: "Mockingbird Entertainments",
+    category: "Film Production · Website",
+    status: "In development",
+    relation: "Client Project",
+    tagline: "A cinematic web home for a film production house.",
+    summary:
+      "TVASTRI is designing and building the website for Mockingbird Entertainments, a film production house: productions, services, people, journal and enquiries in one cinematic experience.",
+    description: [
+      "Mockingbird Entertainments is a film production house and a TVASTRI client. TVASTRI is designing and engineering its website, the place where the studio presents its productions, capabilities and people.",
+      "The experience is built to feel like cinema rather than a brochure: a full-bleed hero with room for a showreel, a productions showcase that spans feature films, shorts, documentaries, commercials and music videos, and a journal for announcements and production updates.",
+      "The platform is ready for the studio's approved story, productions and team, which are being finalised with Mockingbird before launch.",
+    ],
+    problem: [
+      "A production house is judged on its work, so the website has to show films first",
+      "Very different formats, from features to commercials, need one coherent showcase",
+      "News, releases and production updates need a regular home",
+      "Enquiries from collaborators and brands need a clear path",
+    ],
+    built: [
+      "A cinematic homepage with a full-bleed hero and a showreel slot",
+      "A productions showcase covering feature films, shorts, documentaries, commercials and music videos",
+      "Journal for announcements and production updates",
+      "About, services and team pages",
+      "A 'start a project' enquiry flow and contact page",
+      "Responsive layout for phones, tablets and desktops",
+    ],
+    features: [
+      { title: "Productions showcase", description: "Feature films, shorts, documentaries, commercials and music videos in one browsable reel." },
+      { title: "Showreel-ready hero", description: "A full-bleed cinematic opening built around the studio's showreel." },
+      { title: "Journal", description: "Announcements and production updates, each with its own page." },
+      { title: "Services & team", description: "What the studio makes and the people who make it." },
+      { title: "Start a project", description: "A clear enquiry path for collaborators, brands and artists." },
+      { title: "Cinematic design system", description: "Dark, gold-accented visual language with bold display typography." },
+    ],
+    tech: [
+      { group: "Web", items: ["Next.js", "React", "TypeScript"] },
+      { group: "Design", items: ["Responsive layout", "Cinematic design system"] },
+    ],
+    facts: [
+      { label: "Engagement", value: "Client project" },
+      { label: "Platform", value: "Web" },
+      { label: "Status", value: "Content being finalised" },
+    ],
+    links: [{ label: "Visit the website", href: "https://mockingbird.tvastriinnovations.com" }],
+    industries: ["media-entertainment"],
+    visual: "mockingbird",
+    note: "The studio's productions, team and brand copy are being finalised with Mockingbird before launch.",
   },
 ];
 
