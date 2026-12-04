@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { projects, workSection } from "@/data/site";
-import { Reveal, Stagger, RevealItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/ui/icons";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 
-/** Homepage: products & ventures. The first live product is featured. */
+/** Homepage: products & ventures in an editorial grid; TVASTRI-owned products lead. */
 export function SelectedWork() {
-  const [featured, ...rest] = [...projects].sort((a, b) => Number(b.status === "Live") - Number(a.status === "Live"));
+  // Owned products first, then the rest in data order.
+  const ordered = [...projects].sort((a, b) => Number(b.relation === "TVASTRI Product") - Number(a.relation === "TVASTRI Product"));
   return (
     <section id="work" aria-labelledby="work-heading" className="bg-white py-16 sm:py-24">
       <div className="container-x">
@@ -30,17 +31,18 @@ export function SelectedWork() {
           </Link>
         </Reveal>
 
-        <Reveal className="mt-10">
-          <ProjectCard project={featured} featured />
-        </Reveal>
-
-        <Stagger gap={0.1} className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3" role="list" aria-label="More products and projects">
-          {rest.map((p) => (
-            <RevealItem key={p.slug} role="listitem">
-              <ProjectCard project={p} />
-            </RevealItem>
-          ))}
-        </Stagger>
+        {/* Editorial grid: varied proportions, one surface per project. */}
+        <div className="mt-10 grid gap-5 lg:grid-cols-12">
+          {ordered.map((p, i) => {
+            const layout = i === 0 ? "featured" : i === ordered.length - 1 && ordered.length % 2 === 0 ? "wide" : i % 2 === 0 ? "poster" : "standard";
+            const span = i === 0 || layout === "wide" ? "lg:col-span-12" : i % 2 === 1 ? "lg:col-span-7" : "lg:col-span-5";
+            return (
+              <Reveal key={p.slug} className={span} delay={i === 0 ? 0 : 0.05 * i}>
+                <ProjectCard project={p} layout={layout} priority={i === 0} />
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

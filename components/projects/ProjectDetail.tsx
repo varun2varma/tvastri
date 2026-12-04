@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { projects, industryList, solutions, workSection, type Project } from "@/data/site";
-import { ProjectVisual } from "@/components/visuals/ProjectVisual";
+import Image from "next/image";
+import { ProjectMedia } from "@/components/visuals/ProjectMedia";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowRight } from "@/components/ui/icons";
 import { StatusPill } from "./StatusPill";
@@ -21,8 +22,8 @@ export function ProjectDetail({ project: p }: { project: Project }) {
             <span className="rounded-full bg-brand/[0.07] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand">{p.relation}</span>
             <span className="text-xs text-navy/55">{p.category}</span>
           </div>
-          <Reveal className="mt-8 overflow-hidden rounded-3xl">
-            <ProjectVisual variant={p.visual} className="aspect-[16/8] h-full w-full sm:aspect-[16/6]" />
+          <Reveal className="mt-8 aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[16/7]">
+            <ProjectMedia variant={p.visual} size="hero" priority />
           </Reveal>
           {(p.facts || p.links) && (
             <div className="mt-6 flex flex-col gap-6 rounded-2xl border border-navy/10 p-6 shadow-card lg:flex-row lg:items-center lg:justify-between">
@@ -83,6 +84,52 @@ export function ProjectDetail({ project: p }: { project: Project }) {
         </div>
       </section>
 
+      {p.screens && (
+        <section className="bg-[#06121f] py-16 text-white sm:py-20">
+          <div className="container-x">
+            <Reveal className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7fb2ff]">Inside the app</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">A workspace for every role.</h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/65">Real GarageST screens, shown with sample data.</p>
+            </Reveal>
+            <ul className="hide-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-5 lg:overflow-visible lg:px-0">
+              {p.screens.map((sc) => (
+                <li key={sc.src} className="w-[46vw] max-w-[220px] shrink-0 snap-start lg:w-auto lg:max-w-none">
+                  <Image src={sc.src} alt={`GarageST ${sc.title} screen`} width={508} height={1036} sizes="(min-width:1024px) 16vw, 46vw" className="h-auto w-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]" />
+                  <h3 className="mt-4 text-sm font-semibold">{sc.title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-white/60">{sc.caption}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {p.journey && (
+        <section className="bg-white py-16 sm:py-20">
+          <div className="container-x">
+            <Reveal className="max-w-2xl">
+              <p className="eyebrow">The connected journey</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-navy sm:text-3xl">One car, one job card, from booking to delivery.</h2>
+            </Reveal>
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {p.journey.map((j) => (
+                <li key={j.src} className="overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-card">
+                  <div className="relative aspect-[16/10] bg-[#06121f]">
+                    <Image src={j.src} alt={`${j.title}: GarageST journey render`} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">{j.step}</p>
+                    <h3 className="mt-1 text-[15px] font-semibold tracking-tight text-navy">{j.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-navy/65">{j.caption}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* features */}
       <section className="bg-[#f7faff] py-16">
         <div className="container-x">
@@ -106,7 +153,7 @@ export function ProjectDetail({ project: p }: { project: Project }) {
       <section className="bg-white py-16">
         <div className="container-x grid gap-12 lg:grid-cols-2">
           <Reveal>
-            <p className="eyebrow">{p.status === "Live" ? "What we built" : "What we are building"}</p>
+            <p className="eyebrow">{p.status === "In development" ? "What we are building" : "What we built"}</p>
             <ol className="mt-6 space-y-4">
               {p.built.map((b, i) => (
                 <li key={b} className="flex gap-4 border-b border-navy/10 pb-4 text-sm leading-relaxed text-navy/75">

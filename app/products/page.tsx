@@ -20,7 +20,7 @@ export default function ProductsPage() {
       <section className="bg-white pb-16">
         <div className="container-x space-y-5">
           {products.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} featured={i === 0} />
+            <ProjectCard key={p.slug} project={p} layout={i === 0 ? "featured" : "wide"} priority={i === 0} />
           ))}
         </div>
       </section>

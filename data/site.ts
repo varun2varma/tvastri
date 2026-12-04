@@ -87,7 +87,7 @@ export const solutions: Solution[] = [
     description: "Web apps, mobile apps, enterprise platforms, APIs and digital products.",
     detail: "Product engineering from first prototype to production, built on maintainable, well-tested foundations.",
     capabilities: ["Web platforms", "Mobile applications", "APIs & integrations"],
-    deliverables: ["Product discovery & scoping", "Flutter and React applications", "Spring Boot and Node.js backends", "Automated test suites", "Release to App Store, Google Play and the web"],
+    deliverables: ["Product discovery & scoping", "Flutter and React applications", "Spring Boot and Node.js backends", "Automated test suites", "Release to mobile and the web"],
     technologies: ["Java", "Spring Boot", "Flutter", "React", "Next.js", "PostgreSQL"],
     proof: ["garagest", "arudhra-realty"],
     icon: "code",
@@ -152,9 +152,9 @@ export const solutions: Solution[] = [
 /* ------------------------------------------------------------------ */
 /* Products, ventures and work                                         */
 /* ------------------------------------------------------------------ */
-export type ProjectStatus = "Live" | "In development";
+export type ProjectStatus = "Live" | "Product Preview" | "In development";
 /** How a project relates to TVASTRI. Always shown on the card. */
-export type ProjectRelation = "TVASTRI Product" | "Internal Initiative" | "Studio Production" | "Digital Experience Project";
+export type ProjectRelation = "TVASTRI Product" | "Internal Initiative" | "Studio Production" | "Client Project";
 export type ProjectVisual = "garage" | "studio" | "film" | "realty";
 
 export type Project = {
@@ -176,6 +176,10 @@ export type Project = {
   links?: { label: string; href: string }[];
   industries: string[];
   visual: ProjectVisual;
+  /** Real product screens (public/), shown on the detail page. */
+  screens?: { src: string; title: string; caption: string }[];
+  /** Real journey renders, shown on the detail page. */
+  journey?: { src: string; step: string; title: string; caption: string }[];
   note?: string;
 };
 
@@ -185,62 +189,79 @@ export const projects: Project[] = [
     kind: "product",
     name: "GarageST",
     category: "Automotive Technology · SaaS",
-    status: "Live",
+    status: "Product Preview",
     relation: "TVASTRI Product",
-    tagline: "Smarter garage management. Complete service visibility.",
+    tagline: "One garage. Many roles. One connected journey.",
     summary:
-      "A smart garage management platform that digitises the full vehicle-service journey for automobile workshops and service centres.",
+      "Smart garage management for automotive workshops, from the first booking to the delivered vehicle, with one job card connecting every role.",
     description: [
-      "GarageST is a smart garage management platform designed for automobile workshops and service centres. It helps garage owners and their teams manage customers, vehicles, inspections, job cards, estimates, repairs, inventory, billing and service communication from one platform.",
-      "Instead of relying on disconnected registers, spreadsheets, manual updates and phone calls, GarageST brings workshop operations into a single digital workflow.",
-      "The product is designed around the real sequence of vehicle servicing: from booking and vehicle inspection, through repair execution and quality checks, to billing and vehicle delivery.",
+      "GarageST is a smart garage management platform for automotive workshops. Owners and managers see every job at a glance. Service advisors share digital estimates that customers approve on their phone. Technicians work from structured tasks. Billing follows the approved work through to payment, and customers follow their vehicle from check-in to delivery.",
+      "At its centre is the job card: the single record for each vehicle visit. Inspection, estimate, repair tasks, quality check, invoice and payment, photos and videos, pickup and delivery trips and notifications all live on it, so nothing is typed twice.",
+      "Every person sees the work that is theirs, in a workspace built for their role: owners, managers and service advisors, technicians, drivers, customers, cashiers, accountants and inventory managers.",
     ],
     problem: [
       "Disconnected customer and vehicle records",
-      "Manual vehicle inspection paperwork",
-      "Poor visibility into repair progress",
-      "Slow estimates and customer approvals",
-      "Hard-to-coordinate technicians and service activities",
-      "Inventory and billing handled in separate tools",
-      "Little transparency for the vehicle owner",
+      "Paper inspections with no photo evidence",
+      "Estimates and approvals chased over phone calls",
+      "No visibility into repair progress for owners or customers",
+      "Quality checks skipped before invoicing",
+      "Pickups and deliveries without tracking or verified handover",
+      "Billing, payments and parts managed in separate tools",
     ],
     built: [
-      "A Flutter mobile application for iOS and Android, published under the TVASTRI developer identity",
-      "A Java / Spring Boot backend with PostgreSQL persistence, authentication and role-based access",
-      "Media storage for inspection photos and service evidence",
-      "Real-time updates over WebSockets and push notifications",
-      "GPS-enabled pickup and delivery tracking with route calculation",
-      "Dedicated backend and app modules with extensive automated test coverage",
+      "A 12-step service journey on one job card: booking, pickup, check-in, inspection, estimate, customer approval, repair, quality check, invoice, payment, delivery and job closure",
+      "Nine role-based workspaces, each with only the actions that role needs",
+      "Live pickup and delivery trips on a map with route, distance and ETA, plus a fleet map for owners",
+      "Verified handover codes at pickup and delivery, with evidence photos",
+      "Photo and video evidence carrying capture time and location, with background uploads that retry on poor networks",
+      "Garage-level data isolation, private media behind short-lived links, and authenticated, token-based sessions",
     ],
     features: [
-      { title: "Customer & vehicle records", description: "Customer profiles, vehicle details and complete service history." },
-      { title: "Smart inspection", description: "Digital inspection checklists with photos and media." },
-      { title: "Job cards", description: "Create, assign and track every service job." },
-      { title: "Estimates & approvals", description: "Repair estimates with a digital customer-approval workflow." },
-      { title: "Repair tracking", description: "Live view of repair activity and progress." },
-      { title: "Inventory", description: "Spare parts and stock operations." },
-      { title: "Billing", description: "Invoice generation and payment tracking." },
-      { title: "Service updates", description: "Customer-facing communication throughout the service." },
-      { title: "Live vehicle movement", description: "GPS-enabled pickup and delivery journeys." },
-      { title: "Role-based operations", description: "The right access for every member of the garage team." },
+      { title: "Digital inspection", description: "Inspection templates guide technicians through each area; every complaint is inspected and recorded with photos and videos." },
+      { title: "Estimate & approval", description: "An itemised estimate on the customer's phone, approved or rejected digitally, with a manager confirmation gate before repair." },
+      { title: "Repair management", description: "Tasks per technician from assigned to completed; the job moves on only when every task is done." },
+      { title: "Quality control", description: "Quality is verified before invoicing; a failed check returns the job to repair as rework." },
+      { title: "Billing & invoices", description: "Invoices generated from the approved estimate, branded for the garage, with GST and payment status." },
+      { title: "Pickup & delivery", description: "Customers choose a pickup point on a map; the garage assigns a driver, or the customer collects in person." },
+      { title: "Live vehicle tracking", description: "Follow a trip with route, distance and ETA; owners see every driver on a fleet map." },
+      { title: "Verified handover", description: "A handover code confirms the vehicle changed hands, at pickup and at delivery." },
+      { title: "Notifications", description: "Workflow events reach the right person, with in-app history and unread badges." },
+      { title: "Chat & calling", description: "Message from the booking, job card or trip and call in one tap; only people on the job can see it." },
+      { title: "Finance & inventory", description: "Cashier, accountant and inventory workspaces: part payments, payment history, stock levels and parts issued to job cards." },
+      { title: "Final service report", description: "Generated at job closure, in a customer version and a garage version." },
     ],
     tech: [
-      { group: "App", items: ["Flutter", "Dart", "Flutter Secure Storage"] },
+      { group: "App", items: ["Flutter", "Dart"] },
       { group: "Backend", items: ["Java", "Spring Boot", "Hibernate"] },
       { group: "Data", items: ["PostgreSQL"] },
-      { group: "Infrastructure", items: ["Render", "Cloudflare R2", "Firebase Cloud Messaging", "STOMP / WebSocket", "OSRM routing"] },
+      { group: "Infrastructure", items: ["Cloudflare R2", "Firebase Cloud Messaging", "STOMP / WebSocket", "OSRM routing"] },
     ],
     facts: [
-      { label: "Status", value: "Live" },
-      { label: "Platforms", value: "iOS · Android" },
-      { label: "Built by", value: "TVASTRI Innovations" },
+      { label: "Service journey", value: "12 steps, booking to closure" },
+      { label: "Role workspaces", value: "9" },
+      { label: "Records per visit", value: "1 job card" },
     ],
     links: [
-      { label: "App Store", href: "https://apps.apple.com/in/app/garagest/id6831512873" },
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.garagest.app" },
+      { label: "Explore GarageST", href: "https://garagest.tvastriinnovations.com" },
+      { label: "See how it works", href: "https://garagest.tvastriinnovations.com/#workflow" },
     ],
     industries: ["automotive"],
     visual: "garage",
+    screens: [
+      { src: "/projects/garagest/screen-estimate.png", title: "Estimate approval", caption: "Customers approve or reject an itemised estimate on their phone." },
+      { src: "/projects/garagest/screen-trip.png", title: "Live vehicle journey", caption: "Pickup and delivery tracked on a map with distance and ETA." },
+      { src: "/projects/garagest/screen-jobs.png", title: "Active jobs", caption: "Managers see every job card and what needs attention." },
+      { src: "/projects/garagest/screen-technician.png", title: "Technician workspace", caption: "Assigned repair tasks, accepted, started and completed." },
+      { src: "/projects/garagest/screen-driver.png", title: "Driver trips", caption: "Assigned trips, evidence capture and verified handover." },
+      { src: "/projects/garagest/screen-invoice.png", title: "Invoice & payment", caption: "Invoices generated from the approved estimate, with GST." },
+    ],
+    journey: [
+      { src: "https://garagest.tvastriinnovations.com/img/journey/stage-01.webp", step: "Stage 1", title: "Booking at home", caption: "A customer books a service, optionally with pickup." },
+      { src: "https://garagest.tvastriinnovations.com/img/journey/stage-03.webp", step: "Stage 3", title: "Reception & job card", caption: "The vehicle arrives and its job card is opened." },
+      { src: "https://garagest.tvastriinnovations.com/img/journey/stage-06.webp", step: "Stage 6", title: "Repair", caption: "Technicians accept, start and complete assigned tasks." },
+      { src: "https://garagest.tvastriinnovations.com/img/journey/stage-09.webp", step: "Stage 9", title: "Delivery", caption: "A driver returns the car with a verified handover." },
+    ],
+    note: "App store links will be added once the app is published and the listings are verified.",
   },
   {
     slug: "ai-film-production-studio",
@@ -347,12 +368,12 @@ export const projects: Project[] = [
     name: "Arudhra Realty",
     category: "Real Estate · Digital Experience",
     status: "In development",
-    relation: "Digital Experience Project",
+    relation: "Client Project",
     tagline: "A more immersive way to discover property.",
     summary:
       "A premium real-estate web experience combining architectural storytelling, structured project information and interactive 360° virtual tours.",
     description: [
-      "Arudhra Realty is a real-estate digital experience project focused on a premium online presence for a property development business.",
+      "Arudhra Realty is a client project: TVASTRI is designing and engineering a premium digital experience for Arudhra Realty, a property development business.",
       "It takes a modern approach to property discovery, combining architectural storytelling, premium visual design, project information and immersive virtual experiences.",
       "The experience helps prospective buyers and investors understand a property through rich imagery, structured project information and interactive virtual tours.",
     ],
@@ -385,13 +406,12 @@ export const projects: Project[] = [
       { group: "Testing", items: ["Vitest", "Playwright"] },
     ],
     facts: [
-      { label: "Status", value: "In development" },
+      { label: "Engagement", value: "Client project" },
       { label: "Virtual tours", value: "4 aerial · 4 interior" },
       { label: "Platform", value: "Web" },
     ],
     industries: ["real-estate"],
     visual: "realty",
-    // CONFIRM: ownership / commercial relationship with TVASTRI before launch.
   },
 ];
 
@@ -474,7 +494,7 @@ export const hero = {
   secondaryCta: { label: "Talk to Our Team", href: "/contact" },
   /** Real, current facts only — no invented numbers. */
   highlights: [
-    { value: "GarageST", label: "Live on iOS & Android" },
+    { value: "GarageST", label: "Garage management, in product preview" },
     { value: "AI Studio", label: "Film production, in development" },
     { value: "Hyderabad", label: "Telangana, India" },
   ],
@@ -547,7 +567,7 @@ export const metrics = {
   headline: ["Engineering", "in Practice"],
   copy: "Every figure here is something you can open and see on this site.",
   items: [
-    { value: projects.filter((p) => p.status === "Live").length, suffix: "", label: "Live product on App Store & Google Play" },
+    { value: 12, suffix: "", label: "Steps in GarageST's service journey" },
     { value: projects.length, suffix: "", label: "Products & projects in motion" },
     { value: solutions.length, suffix: "", label: "Engineering capabilities" },
     { value: industryList.length, suffix: "", label: "Industries we build for" },
